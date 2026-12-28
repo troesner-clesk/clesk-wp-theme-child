@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH')) exit;
 /**
- * Clesk Starter – Child Theme
+ * Rohbau Child
  *
  * HOW TO USE THIS CHILD THEME:
  *
@@ -11,27 +11,27 @@ if (!defined('ABSPATH')) exit;
  *    theme automatically. No build step needed.
  *
  * 2. COMPONENTS
- *    Activate/deactivate components in the list below (after_switch_theme hook)
- *    or via the admin: Clesk Framework → Components.
+ *    Choose the available components in the admin: Rohbau → Components.
  *
  * 3. COMPONENT OVERRIDES
  *    To modify a component's HTML, copy it from the parent:
- *      cp ../clesk-starter/components/hero/hero.php components/hero/hero.php
+ *      cp ../rohbau/components/hero/hero.php components/hero/hero.php
  *    The child theme version will be used automatically.
  *
  * 4. CUSTOM FONTS
- *    Enqueue Google Fonts (or local fonts) below, then set --font-heading
- *    and --font-body in custom.css.
+ *    Put the font files into this theme, add @font-face in custom.css and set
+ *    --font-heading and --font-body. Files on your own server also spare your
+ *    visitors a request to Google, which matters for the GDPR.
  *
  * 5. HEADER & FOOTER
- *    Choose variants in admin: Clesk Framework → Header & Footer.
+ *    Choose variants in admin: Rohbau → Header & Footer.
  *    To override a header/footer template, copy from parent's template-parts/.
  *
- * @package Clesk_Starter_Child
+ * @package Rohbau_Child
  */
 
 /**
- * Enqueue child theme stylesheet (compiled token overrides)
+ * Load custom.css after the stylesheet of the parent theme
  */
 function clesk_child_enqueue_styles() {
     $child_dir = get_stylesheet_directory();
@@ -48,26 +48,24 @@ function clesk_child_enqueue_styles() {
 }
 add_action('wp_enqueue_scripts', 'clesk_child_enqueue_styles', 20);
 
-/**
- * Set active components on theme activation
+/*
+ * Optional: preselect components for a new website.
  *
- * Adjust this list to match the components your project needs.
- * Available components: hero, text_image, cta, faq, features, text_block,
- * testimonials, logo_cloud, stats, spacer_divider, banner, cards_grid,
- * team, steps, timeline, video, gallery, blog_teaser, contact_form,
- * newsletter, pricing, map
+ * All 23 components are available from the start. Editors get a shorter list if
+ * you switch off what the project does not need, either in the admin under
+ * Rohbau → Components or here, before the first page is built:
+ *
+ * function clesk_child_set_active_components() {
+ *     if (get_option('clesk_active_components') === false) {
+ *         update_option('clesk_active_components', array('hero', 'text_image', 'features', 'cta'));
+ *     }
+ * }
+ * add_action('after_switch_theme', 'clesk_child_set_active_components');
+ *
+ * Available: hero, text_image, cta, faq, features, text_block, testimonials,
+ * logo_cloud, stats, spacer_divider, banner, cards_grid, team, steps, timeline,
+ * video, gallery, blog_teaser, contact_form, newsletter, pricing, map, tabs
  */
-function clesk_child_set_active_components() {
-    update_option('clesk_active_components', array(
-        'hero',
-        'text_image',
-        'cta',
-        'faq',
-        'features',
-        'text_block',
-    ));
-}
-add_action('after_switch_theme', 'clesk_child_set_active_components');
 
 /*
  * =====================================================
@@ -76,15 +74,6 @@ add_action('after_switch_theme', 'clesk_child_set_active_components');
  *
  * Examples:
  *
- * // Enqueue Google Fonts
- * function clesk_child_enqueue_fonts() {
- *     wp_enqueue_style('google-fonts',
- *         'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap',
- *         array(), null
- *     );
- * }
- * add_action('wp_enqueue_scripts', 'clesk_child_enqueue_fonts');
- *
  * // Add custom image sizes
  * function clesk_child_image_sizes() {
  *     add_image_size('card-thumbnail', 600, 400, true);
@@ -92,5 +81,4 @@ add_action('after_switch_theme', 'clesk_child_set_active_components');
  * add_action('after_setup_theme', 'clesk_child_image_sizes');
  *
  * // Register a custom post type (better: use a separate plugin)
- * // See: CLAUDE.md → Architecture → CPT Plugin
  */

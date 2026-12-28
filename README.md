@@ -1,126 +1,111 @@
-# Clesk Starter Child – WordPress Child Theme Boilerplate
+# Rohbau Child: starting point for a client website
 
-A ready-to-use child theme boilerplate for [Clesk Starter](https://github.com/troesner-clesk/clesk-starter). Override design tokens with plain CSS — no build step needed.
+A ready-to-use child theme for [Rohbau](https://github.com/troesner-clesk/wp-rohbau). The parent theme brings the page builder and 23 components, this child theme gives them the look of the client: colors, fonts, spacing and corners in plain CSS, no build step.
+
+| Rohbau as delivered | With fourteen lines in `custom.css` |
+|---|---|
+| ![The demo page in the default look](https://raw.githubusercontent.com/troesner-clesk/wp-rohbau/main/screenshot.png) | ![The same page with other colors, another heading font and smaller corners](screenshot.png) |
 
 ## Requirements
 
-- WordPress 6.0+
-- [Clesk Starter](https://github.com/troesner-clesk/clesk-starter) parent theme (installed and built)
-- [SCF (Secure Custom Fields)](https://wordpress.org/plugins/secure-custom-fields/) plugin
+- WordPress 6.2 or newer, PHP 8.0 or newer
+- [Rohbau](https://github.com/troesner-clesk/wp-rohbau) as parent theme
+- [SCF (Secure Custom Fields)](https://wordpress.org/plugins/secure-custom-fields/), a free plugin
 
-## Quick Start
+## Quick start
 
-1. First install the **[Clesk Starter](https://github.com/troesner-clesk/clesk-starter/releases/latest/download/clesk-starter.zip)** parent theme (upload via Appearance > Themes > Upload Theme)
+1. Install the parent theme: download **[rohbau.zip](https://github.com/troesner-clesk/wp-rohbau/releases/latest/download/rohbau.zip)** and upload it under **Appearance > Themes > Add Theme > Upload Theme**.
+2. Download **[rohbau-child.zip](https://github.com/troesner-clesk/wp-rohbau-child/releases/latest/download/rohbau-child.zip)** and upload it the same way.
+3. Activate the child theme under **Appearance > Themes**.
+4. Edit `custom.css` and save. That's it.
 
-2. **[Download clesk-starter-child.zip](https://github.com/troesner-clesk/clesk-starter-child/releases/latest/download/clesk-starter-child.zip)** and upload it the same way
+> **Important:** Use the download links above. The ZIP file behind GitHub's green "Code" button creates other folder names, and WordPress then does not find the parent theme.
 
-3. Activate the child theme in **Appearance > Themes**
+For a client project, rename the folder, change `Theme Name` in `style.css` and replace `screenshot.png`. Leave the line `Template: rohbau` as it is.
 
-4. Edit `custom.css` to set your design tokens — no build step required
+## Design tokens
 
-5. Configure components in **Clesk Framework** admin page
-
-> **Important:** Use the download links above. Do not use GitHub's green "Code > Download ZIP" button — it creates folder names that WordPress won't recognize.
-
-## Customization
-
-### Design Tokens
-
-Edit `custom.css` to override the parent theme's visual identity. Uncomment and change only what you need — everything else inherits automatically:
+Open `custom.css`, remove the comment signs around a value and change it. Everything else keeps the default of the parent theme:
 
 ```css
 :root {
-    --color-primary: #e11d48;        /* Rose red */
+    --color-primary: #e11d48;        /* rose */
     --color-primary-hover: #be123c;
     --font-heading: 'Playfair Display', serif;
-    --radius-lg: 0;                  /* Sharp corners */
+    --radius-lg: 0;                  /* sharp corners */
 }
 ```
-
-### Available Tokens
 
 | Token | Default | Purpose |
 |---|---|---|
 | `--color-primary` | `#3b82f6` | Buttons, links, active states |
-| `--color-primary-hover` | `#2563eb` | Button/link hover |
+| `--color-primary-hover` | `#2563eb` | The same elements under the mouse pointer |
 | `--color-primary-light` | `#dbeafe` | Icon backgrounds, highlights |
-| `--color-secondary` | `#10b981` | Secondary buttons, accents |
-| `--color-heading` | `#111827` | All headings (h1-h6) |
+| `--color-secondary` | `#10b981` | Badge of the highlighted price plan |
+| `--color-heading` | `#111827` | All headings (h1 to h6) |
 | `--color-text` | `#374151` | Body text |
 | `--color-background` | `#ffffff` | Page background |
-| `--color-surface` | `#f9fafb` | Section backgrounds |
+| `--color-surface` | `#f9fafb` | Section and card backgrounds |
 | `--color-border` | `#e5e7eb` | Borders, dividers |
 | `--font-heading` | `'Inter', system-ui` | Heading font |
 | `--font-body` | `'Inter', system-ui` | Body font |
-| `--radius-sm/md/lg/xl` | `0.25-1rem` | Border radius scale |
-| `--shadow-sm/md/lg/xl` | various | Shadow scale |
-| `--section-padding-y` | `4rem` | Section vertical padding |
+| `--radius-sm`, `-md`, `-lg`, `-xl` | `0.25rem` to `1rem` | Corners |
+| `--shadow-sm`, `-md`, `-lg`, `-xl` | various | Shadows |
+| `--section-padding-y` | `4rem` | Vertical section padding |
 
-See `custom.css` for the complete reference with all tokens and descriptions.
+`custom.css` contains every token that the components use, with a short description. Longer explanations are in the [wiki](https://github.com/troesner-clesk/wp-rohbau/wiki/Design-Tokens).
 
-### Custom Fonts
+## Your own fonts
 
-Enqueue fonts in `functions.php`, then set the token in `custom.css`:
-
-```php
-// functions.php
-function my_project_enqueue_fonts() {
-    wp_enqueue_style('google-fonts',
-        'https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&display=swap',
-        array(), null
-    );
-}
-add_action('wp_enqueue_scripts', 'my_project_enqueue_fonts');
-```
+Put the font files into the child theme and load them in `custom.css`:
 
 ```css
-/* custom.css */
+@font-face {
+    font-family: 'Playfair Display';
+    src: url('fonts/playfair-display.woff2') format('woff2');
+    font-weight: 400 900;
+    font-display: swap;
+}
+
 :root {
     --font-heading: 'Playfair Display', serif;
 }
 ```
 
-### Override Components
+Fonts on your own server load faster, and your visitors do not have to contact Google. For websites in the EU this avoids a common GDPR problem.
 
-Copy any component template from the parent theme to your `components/` folder:
+## Changing the HTML of a component
+
+Copy the template from the parent theme into your `components/` folder and edit the copy. WordPress then uses the copy:
 
 ```bash
-cp ../clesk-starter/components/hero/hero.php components/hero/hero.php
+mkdir -p components/hero
+cp ../rohbau/components/hero/hero.php components/hero/hero.php
 ```
 
-WordPress automatically uses the child theme version.
+Compare your copy with the original after an update of the parent theme. A copy does not receive its improvements.
 
-### Activate Components
+## Fewer components for editors
 
-In `functions.php`, the `after_switch_theme` hook controls which components are available:
+All 23 components are available from the start. Switch off what the project does not need under **Rohbau > Components**. `functions.php` shows how to preselect them for a new website.
 
-```php
-function clesk_child_set_active_components() {
-    update_option('clesk_active_components', array(
-        'hero', 'text_image', 'cta', 'faq',
-        'features', 'text_block',
-    ));
-}
-add_action('after_switch_theme', 'clesk_child_set_active_components');
-```
-
-Or manage components in the admin: **Clesk Framework > Components**.
-
-## File Structure
+## Files
 
 ```
-my-project/
-├── style.css        ← Theme header (name, template reference)
-├── functions.php    ← Enqueue styles, activate components, custom logic
-├── custom.css       ← Design token overrides (plain CSS)
-├── screenshot.png   ← Theme preview image
-└── components/      ← Component template overrides (copy from parent)
+rohbau-child/
+├── style.css        Name of the theme and of its parent
+├── custom.css       Design tokens and your own CSS
+├── functions.php    Loads custom.css, place for your own functions
+├── screenshot.png   Preview image under Appearance > Themes
+└── components/      Copies of component templates, empty at first
 ```
+
+`./scripts/build-zip.sh` packs the theme as `build/rohbau-child.zip`.
 
 ## License
 
-GPL-2.0-or-later. See [LICENSE](LICENSE).
+GPL-2.0-or-later, see [LICENSE](LICENSE).
 
 ## Credits
 
-Built by [Clesk Digital GmbH](https://clesk.de). Requires the [Clesk Starter](https://github.com/troesner-clesk/clesk-starter) parent theme.
+Built by [Clesk Digital GmbH](https://clesk.de), written by [Tobias Rösner](https://github.com/troesner-clesk).

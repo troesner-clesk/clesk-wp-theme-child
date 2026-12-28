@@ -1,7 +1,7 @@
 <?php
 if (!defined('ABSPATH')) exit;
 /**
- * Rohbau Child
+ * Clesk WP Child Theme
  *
  * HOW TO USE THIS CHILD THEME:
  *
@@ -11,11 +11,11 @@ if (!defined('ABSPATH')) exit;
  *    theme automatically. No build step needed.
  *
  * 2. COMPONENTS
- *    Choose the available components in the admin: Rohbau → Components.
+ *    Choose the available components in the admin: Clesk WP Theme → Components.
  *
  * 3. COMPONENT OVERRIDES
  *    To modify a component's HTML, copy it from the parent:
- *      cp ../rohbau/components/hero/hero.php components/hero/hero.php
+ *      cp ../clesk-wp-theme/components/hero/hero.php components/hero/hero.php
  *    The child theme version will be used automatically.
  *
  * 4. CUSTOM FONTS
@@ -24,10 +24,10 @@ if (!defined('ABSPATH')) exit;
  *    visitors a request to Google, which matters for the GDPR.
  *
  * 5. HEADER & FOOTER
- *    Choose variants in admin: Rohbau → Header & Footer.
+ *    Choose variants in admin: Clesk WP Theme → Header & Footer.
  *    To override a header/footer template, copy from parent's template-parts/.
  *
- * @package Rohbau_Child
+ * @package Clesk_WP_Child_Theme
  */
 
 /**
@@ -53,7 +53,7 @@ add_action('wp_enqueue_scripts', 'clesk_child_enqueue_styles', 20);
  *
  * All 23 components are available from the start. Editors get a shorter list if
  * you switch off what the project does not need, either in the admin under
- * Rohbau → Components or here, before the first page is built:
+ * Clesk WP Theme → Components or here, before the first page is built:
  *
  * function clesk_child_set_active_components() {
  *     if (get_option('clesk_active_components') === false) {
